@@ -3,6 +3,47 @@
 
 @string{aps = {American Physical Society,}}
 
+@misc{yu2026prem,
+  google_scholar_id = {roLk4NBRz8UC},
+  abbr = {AAAI},
+  venue = {AAAI 2027},
+  preview = {prem.jpg},
+  tags = {Context Compression, Long-Context LLMs, LLM Memory},
+  institutions = {alibaba},
+  title = "{PReM}: Learning What to Preserve and When to Refresh for Context Compression",
+  author = {Yu, Bohan and Shen, Lei and Zhou, Chenxi and Han, Chen and Liu, Junlin and Su, Wenbo and Yu, Cheng and Zheng, Bo},
+  year = {2027},
+  note = {Accepted at AAAI 2027},
+  eprint = {2607.14327},
+  arxiv = {2607.14327},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2607.14327},
+  abstract = {Efficient long-context inference is not only about reducing memory cost, but also about keeping useful contextual evidence accessible as generation proceeds. Existing compression-oriented approaches often make an early decision about which contextual information to keep or rely on an external compressor, making it difficult to adapt the compressed context to the evidence needed by later reasoning steps. PReM (Preserve and Refresh Memory) maintains the long context as the model's internal layer-wise KV memory and learns what to preserve and when to refresh it. Experiments with 32K-token contexts show that PReM outperforms strong baselines under both 16x and 32x compression while maintaining a favorable balance between answer quality and inference efficiency.},
+  pdf = {https://arxiv.org/pdf/2607.14327}
+}
+
+@misc{liu2026proprietaryopensource,
+  abbr = {AAAI},
+  venue = {AAAI 2027},
+  preview = {mapd-agentic-search.jpg},
+  tags = {Agentic Search, Multi-Agent Distillation, Reinforcement Learning},
+  institutions = {qwen},
+  title = {From Proprietary to Open-Source: Bridging the Distribution Gap via Multi-Agent Protocol Distillation in Agentic Search},
+  author = {Liu, Junlin and Chen, Jiangwang and Song, Zixin and Zhou, Shuaiyu and Lv, Chunji and Wu, Hank and Jiang, Kailin and Wu, Jinyang and Yu, Bohan and Zhou, Chenxi},
+  year = {2027},
+  note = {Accepted at AAAI 2027},
+  eprint = {2607.24280},
+  arxiv = {2607.24280},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2607.24280},
+  abstract = {Agentic search enables large language models to solve knowledge-intensive tasks by interleaving multi-step reasoning with retrieval, yet optimizing this with outcome-based reinforcement learning (RL) provides only sparse supervision. Knowledge distillation can supply denser guidance, and advanced proprietary models with their strong reasoning capabilities are promising teachers. While distilling from proprietary models can densify this supervisory signal, conventional logit-matching is precluded by hidden logits and mismatched tokenizers, whereas raw natural language trajectory imitation transfers superficial stylistic artifacts rather than core reasoning competence. To address the heterogeneous distillation problem and bridge the distribution gap, we propose Multi-Agent Protocol Distillation (MAPD), a joint distillation and RL framework uses a structured, style-normalized protocol as an intermediate representation. An offline multi-agent system (MAS) decomposes each query, retrieves supporting evidence, repairs failed searches, and converts the resulting exploration trace into a JSON protocol containing the task type, reasoning plan, and extractive grounding facts. During training, the protocol is provided only to a privileged branch of the student policy, whose token distributions furnish a dense distillation signal alongside the sparse RL objective. Extensive evaluations across seven QA benchmarks demonstrate that MAPD consistently outperforms competitive distillation and RL, achieving average success rates of 39.4{\%} on Qwen3-1.7B and 44.4{\%} on Qwen3-4B. Crucially, the framework generalizes robustly across diverse proprietary teachers while effectively mitigating the student policy from style drift and verbosity degeneration.},
+  pdf = {https://arxiv.org/pdf/2607.24280},
+  google_scholar_id = {WF5omc3nYNoC},
+  collaborative = {true}
+}
+
 @misc{yu2026ruleweaver,
   google_scholar_id = {LkGwnXOMwfcC},
   abbr = {EMNLP-Findings},
@@ -228,25 +269,6 @@
   google_scholar_id = {UebtZRa9Y70C}
 }
 
-@misc{yu2026prem,
-  google_scholar_id = {roLk4NBRz8UC},
-  abbr = {Preprint},
-  venue = {arXiv 2026},
-  preview = {prem.jpg},
-  tags = {Context Compression, Long-Context LLMs, LLM Memory},
-  institutions = {alibaba},
-  title = "{PReM}: Learning What to Preserve and When to Refresh for Context Compression",
-  author = {Yu, Bohan and Shen, Lei and Zhou, Chenxi and Han, Chen and Liu, Junlin and Su, Wenbo and Yu, Cheng and Zheng, Bo},
-  year = {2026},
-  eprint = {2607.14327},
-  arxiv = {2607.14327},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CL},
-  url = {https://arxiv.org/abs/2607.14327},
-  abstract = {Efficient long-context inference is not only about reducing memory cost, but also about keeping useful contextual evidence accessible as generation proceeds. Existing compression-oriented approaches often make an early decision about which contextual information to keep or rely on an external compressor, making it difficult to adapt the compressed context to the evidence needed by later reasoning steps. PReM (Preserve and Refresh Memory) maintains the long context as the model's internal layer-wise KV memory and learns what to preserve and when to refresh it. Experiments with 32K-token contexts show that PReM outperforms strong baselines under both 16x and 32x compression while maintaining a favorable balance between answer quality and inference efficiency.},
-  pdf = {https://arxiv.org/pdf/2607.14327}
-}
-
 @misc{zhou2026quantizationdegradation,
   abbr = {Preprint},
   venue = {arXiv 2026},
@@ -264,26 +286,6 @@
   abstract = {Post-training quantization reduces the deployment cost of large language models, yet how severely a quantized model degrades is not determined by bit-width alone. We systematically study weight-only post-training quantization across bit-widths, quantization methods, model scales and downstream tasks on multiple model families. We observe that such degradation varies substantially across these factors: 4-bit quantization usually preserves performance, 2-bit often causes broad degradation, and at 3-bit, degradation becomes apparent but varies markedly with task type, quantization method and model scale. To explain this variability, we use the signal-to-noise ratio (SNR) to measure how strongly quantization perturbs full-precision representations. We trace degradation back to two linked processes: how quantization errors arise within individual modules, and how they accumulate across layers. First, a source SNR decomposition shows that newly introduced errors depend on three factors: the magnitude of the weight error, the strength of the task-specific signal, and how strongly the quantization error aligns with task-specific activations. Different factors affect these components in distinct ways. Second, a cross-layer propagation analysis shows that these errors can be attenuated, preserved, or amplified as they pass across layers, and that larger models benefit from weaker error amplification. Together, these results establish that quantization degradation is governed by how errors are introduced at the source and how they accumulate across the network.},
   pdf = {https://arxiv.org/pdf/2608.08188},
   google_scholar_id = {ufrVoPGSRksC},
-  collaborative = {true}
-}
-
-@misc{liu2026proprietaryopensource,
-  abbr = {Preprint},
-  venue = {arXiv 2026},
-  preview = {mapd-agentic-search.jpg},
-  tags = {Agentic Search, Multi-Agent Distillation, Reinforcement Learning},
-  institutions = {qwen},
-  title = {From Proprietary to Open-Source: Bridging the Distribution Gap via Multi-Agent Protocol Distillation in Agentic Search},
-  author = {Liu, Junlin and Chen, Jiangwang and Song, Zixin and Zhou, Shuaiyu and Lv, Chunji and Wu, Hank and Jiang, Kailin and Wu, Jinyang and Yu, Bohan and Zhou, Chenxi},
-  year = {2026},
-  eprint = {2607.24280},
-  arxiv = {2607.24280},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.AI},
-  url = {https://arxiv.org/abs/2607.24280},
-  abstract = {Agentic search enables large language models to solve knowledge-intensive tasks by interleaving multi-step reasoning with retrieval, yet optimizing this with outcome-based reinforcement learning (RL) provides only sparse supervision. Knowledge distillation can supply denser guidance, and advanced proprietary models with their strong reasoning capabilities are promising teachers. While distilling from proprietary models can densify this supervisory signal, conventional logit-matching is precluded by hidden logits and mismatched tokenizers, whereas raw natural language trajectory imitation transfers superficial stylistic artifacts rather than core reasoning competence. To address the heterogeneous distillation problem and bridge the distribution gap, we propose Multi-Agent Protocol Distillation (MAPD), a joint distillation and RL framework uses a structured, style-normalized protocol as an intermediate representation. An offline multi-agent system (MAS) decomposes each query, retrieves supporting evidence, repairs failed searches, and converts the resulting exploration trace into a JSON protocol containing the task type, reasoning plan, and extractive grounding facts. During training, the protocol is provided only to a privileged branch of the student policy, whose token distributions furnish a dense distillation signal alongside the sparse RL objective. Extensive evaluations across seven QA benchmarks demonstrate that MAPD consistently outperforms competitive distillation and RL, achieving average success rates of 39.4{\%} on Qwen3-1.7B and 44.4{\%} on Qwen3-4B. Crucially, the framework generalizes robustly across diverse proprietary teachers while effectively mitigating the student policy from style drift and verbosity degeneration.},
-  pdf = {https://arxiv.org/pdf/2607.24280},
-  google_scholar_id = {WF5omc3nYNoC},
   collaborative = {true}
 }
 
@@ -322,6 +324,6 @@
       url={https://arxiv.org/abs/2601.05606},
       abstract={Large Language Models (LLMs) are increasingly instantiated as interacting agents in multi-agent systems (MAS), where collective decisions emerge through social interaction rather than independent reasoning. A fundamental yet underexplored mechanism in this process is conformity, the tendency of agents to align their judgments with prevailing group opinions. This paper presents a systematic study of how network topology shapes conformity dynamics in LLM-based MAS through a misinformation detection task. We introduce a confidence-normalized pooling rule that controls the trade-off between self-reliance and social influence, enabling comparisons between two canonical decision paradigms: Centralized Aggregation and Distributed Consensus. Experimental results demonstrate that network topology critically governs both the efficiency and robustness of collective judgments. Centralized structures enable immediate decisions but are sensitive to hub competence and exhibit same-model alignment biases. In contrast, distributed structures promote more robust consensus, while increased network connectivity speeds up convergence but also heightens the risk of wrong-but-sure cascades, in which agents converge on incorrect decisions with high confidence. These findings characterize the conformity dynamics in LLM-based MAS, clarifying how network topology and self-social weighting jointly shape the efficiency, robustness, and failure modes of collective decision-making.},
       pdf={https://arxiv.org/pdf/2601.05606},
-      google_scholar_id = {IjCSPb-OGe4C},
+      google_scholar_id = {5nxA0vEk-isC},
       collaborative = {true}
 }
